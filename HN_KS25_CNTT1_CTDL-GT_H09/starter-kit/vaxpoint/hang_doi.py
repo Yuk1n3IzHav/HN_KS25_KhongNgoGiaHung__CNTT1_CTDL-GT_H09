@@ -58,5 +58,32 @@ class LinkedQueue:
     def size(self):
         return self._size
     
+
     def roi_hang(self, value):
-        pass
+        current = self.head
+        previous = None
+
+        # Tìm node đầu tiên có giá trị value
+        while current is not None:
+            if current.value == value:
+
+                # Trường hợp node cần xóa ở đầu hàng
+                if previous is None:
+                    self.head = current.next
+                else:
+                    previous.next = current.next
+
+                # Trường hợp node cần xóa ở cuối hàng
+                if current == self.tail:
+                    self.tail = previous
+
+                # Cập nhật số lượng phần tử
+                self._size -= 1
+
+                return True
+
+            previous = current
+            current = current.next
+
+        # Không tìm thấy value
+        return False
